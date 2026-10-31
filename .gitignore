@@ -1,0 +1,30 @@
+# --- IDE & Éditeurs ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Logs généraux ---
+*.log
+*.tmp
+
+# --- Docker ---
+docker-compose.override.yml
+
+# --- Variables d'environnement globales ---
+.env
+.env.local
+.env.*.local
+.env.prod
+
+# --- Divers ---
+/coverage/

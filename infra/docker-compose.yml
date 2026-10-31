@@ -1,0 +1,171 @@
+services:
+  # Reverse Proxy
+  nginx:
+    env_file:
+      - ../.env
+    build:
+      context: ..
+      dockerfile: infra/docker/nginx/Dockerfile
+    container_name: laglre_nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    volumes:
+      - ../app/backend:/var/www/html:cached
+    depends_on:
+      php:
+        condition: service_started
+      frontend:
+        condition: service_started
+    networks:
+      - laglre_net
+
+  # PHP-FPM Symfony API
+  php:
+    env_file:
+      - ../.env
+    build:
+      context: ..
+      dockerfile: infra/docker/php/Dockerfile
+      target: php_dev
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: laglre_php
+    restart: unless-stopped
+    environment:
+      APP_ENV: dev
+      APP_SECRET: ${APP_SECRET:-change_me_in_production}
+      DATABASE_URL: "mysql://${MYSQL_USER:-app}:${MYSQL_PASSWORD:-secret}@database:3306/${MYSQL_DATABASE:-LaGloire}?serverVersion=8.0&charset=utf8mb4"
+      MESSENGER_TRANSPORT_DSN: "redis://redis:6379/messages"
+      MAILER_DSN: "smtp://mailpit:1025"
+      REDIS_URL: "redis://redis:6379"
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost/api/auth/google/callback}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      MAIL_FROM: ${MAIL_FROM:-noreply@lagloire.fr}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_PUBLIC_KEY: ${STRIPE_PUBLIC_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PREMIUM_PRICE_ID: ${STRIPE_PREMIUM_PRICE_ID:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o}
+    volumes:
+      - ../app/backend:/var/www/html:cached
+      - php_vendor:/var/www/html/vendor
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - laglre_net
+
+  # Frontend React
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/docker/node/Dockerfile
+      target: node_dev
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: laglre_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost/api}
+    volumes:
+      - ../app/frontend:/app:cached
+      - node_modules:/app/node_modules
+    networks:
+      - laglre_net
+
+  # MySQL
+  database:
+    env_file:
+      - ../.env
+    image: mysql:8.0
+    container_name: laglre_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-LaGloire}
+      MYSQL_USER: ${MYSQL_USER:-app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootsecret}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - laglre_net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: laglre_redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - laglre_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Mailpit — serveur SMTP local pour le dev
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: laglre_mailpit
+    restart: always
+    expose:
+      - "1025"
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    networks:
+      - laglre_net
+
+  # Adminer — interface graphique pour la base de données
+  adminer:
+    image: adminer:latest
+    container_name: laglre_adminer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: database
+      ADMINER_DESIGN: dracula
+    depends_on:
+      - database
+    networks:
+      - laglre_net
+
+volumes:
+  mysql_data:
+  redis_data:
+  php_vendor:
+  node_modules:
+
+networks:
+  laglre_net:
+    driver: bridge
