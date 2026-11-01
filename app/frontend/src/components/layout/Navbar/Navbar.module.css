@@ -1,0 +1,305 @@
+.navbar {
+  width: 100%;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 32px;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-navbar);
+  transition:
+    background-color 320ms var(--ease-out-expo),
+    backdrop-filter 320ms var(--ease-out-expo),
+    border-color 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo);
+}
+
+.navbarScrolled {
+  background-color: rgba(4, 8, 22, 0.84);
+  backdrop-filter: blur(16px);
+  border-bottom-color: rgba(251, 191, 36, 0.2);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Marque gauche */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brandLogoImg {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 14px rgba(234, 179, 8, 0.45));
+  transition:
+    transform 300ms var(--ease-out-expo),
+    filter 300ms var(--ease-out-expo);
+}
+
+.brand:hover .brandLogoImg {
+  transform: scale(1.06) rotate(-2deg);
+  filter: drop-shadow(0 5px 18px rgba(251, 191, 36, 0.65));
+}
+
+.brandTextGroup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandName {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.brandSub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-left: 14px;
+  margin-top: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.brandSub::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1.5px;
+  background-color: #fbbf24;
+  opacity: 0.85;
+}
+
+/* Navigation centrale */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.navLink {
+  position: relative;
+  padding: 6px 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: #ffffff;
+}
+
+.navLinkActive {
+  color: var(--gold-light);
+}
+
+.activeUnderline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Badge de statut YouTube Live (En direct / Hors ligne) */
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.liveBadge:hover {
+  transform: translateY(-1px);
+}
+
+.liveBadgeActive {
+  background-color: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.28);
+}
+
+.liveBadgeActive:hover {
+  background-color: rgba(220, 38, 38, 0.26);
+  border-color: #f87171;
+}
+
+.liveBadgeOffline {
+  background-color: rgba(13, 25, 56, 0.72);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.liveBadgeOffline:hover {
+  border-color: var(--border-default);
+  color: #ffffff;
+}
+
+.youtubeIcon {
+  flex-shrink: 0;
+  color: #ef4444;
+}
+
+.liveBadgeOffline .youtubeIcon {
+  color: #94a3b8;
+}
+
+.liveLabel {
+  line-height: 1;
+}
+
+/* Sélecteur de langue FR / EN */
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background-color: rgba(13, 25, 56, 0.78);
+  border: 1px solid var(--border-default);
+}
+
+.langBtn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.langBtn:hover {
+  color: #ffffff;
+}
+
+.langBtnActive {
+  color: #040816;
+}
+
+.langActivePill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+  box-shadow: 0 2px 10px rgba(234, 179, 8, 0.4);
+  z-index: 0;
+}
+
+.langText {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouton pilule blanc style "Book table" */
+.ctaButton {
+  background-color: #ffffff;
+  color: #040816;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.ctaButton:hover {
+  background-color: #fef08a;
+  box-shadow: 0 6px 22px rgba(234, 179, 8, 0.45);
+}
+
+.mobileToggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 6px;
+}
+
+@media (max-width: 900px) {
+  .navLinks {
+    display: none;
+  }
+
+  .navLinks.mobileOpen {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 20px;
+    right: 20px;
+    background-color: rgba(13, 25, 56, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    gap: 16px;
+  }
+
+  .mobileToggle {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar,
+  .navbarScrolled {
+    padding-inline: 20px;
+  }
+
+  .brandLogoImg {
+    width: 52px;
+    height: 52px;
+  }
+}

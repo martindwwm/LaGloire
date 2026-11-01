@@ -1,0 +1,132 @@
+.membershipGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.membershipCard {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  transition:
+    border-color var(--transition),
+    transform 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo);
+}
+
+.membershipCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(251, 191, 36, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.membershipCard:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.membershipCard:hover::before {
+  opacity: 1;
+}
+
+.featuredCard {
+  border: 1.5px solid var(--gold-primary);
+  background: linear-gradient(165deg, #14244d 0%, #0d1938 100%);
+  box-shadow: 0 10px 34px rgba(234, 179, 8, 0.22);
+}
+
+.featuredCard:hover {
+  box-shadow: 0 18px 42px rgba(234, 179, 8, 0.34);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.membershipTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.membershipType {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.featuredBadge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--gold-badge-bg);
+  border: 1px solid var(--gold-badge-border);
+  color: var(--gold-light);
+}
+
+.membershipTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.membershipDesc {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.perksList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.perkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.perkCheck {
+  color: var(--gold-primary);
+  font-weight: 800;
+}
+
+@media (max-width: 960px) {
+  .membershipGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

@@ -1,0 +1,118 @@
+export const enFormsAndFooter = {
+  contact: {
+    tag: 'CONTACT',
+    title: 'Contact us',
+    subtitle:
+      'For any inquiries, prayer requests, or outreach proposals.',
+    details: [
+      { label: 'Headquarters', value: 'Paris, France' },
+      {
+        label: 'Email address',
+        value: 'contact@lagloire.asso.fr',
+        href: 'mailto:contact@lagloire.asso.fr',
+      },
+      {
+        label: 'Phone hotline',
+        value: '+33 1 42 00 00 00 (Monday to Friday, 9am — 6pm)',
+        href: 'tel:+33142000000',
+      },
+      {
+        label: 'Legal status',
+        value: 'Non-profit association governed by the French Act of July 1, 1901',
+      },
+    ],
+    form: {
+      nameLabel: 'Full name *',
+      namePlaceholder: 'Your full name',
+      nameRequired: 'Please enter your name.',
+      nameMin: 'Name must be at least 2 characters long.',
+      emailLabel: 'Email address *',
+      emailPlaceholder: 'your.email@domain.com',
+      emailRequired: 'Please enter your email address.',
+      emailInvalid: 'Please enter a valid email address.',
+      messageLabel: 'Subject and message *',
+      messagePlaceholder:
+        'Write your message, prayer request, or question...',
+      messageRequired: 'Please enter your message.',
+      messageMin: 'Your message must be at least 10 characters long.',
+      submitting: 'Sending...',
+      submit: 'Send message',
+      successTitle: 'Message sent',
+      successTextBefore: 'Thank you',
+      successTextAfter:
+        'Your request has been recorded and forwarded to our team.',
+      sendAnother: 'Send another message',
+    },
+  },
+  footer: {
+    brandDesc:
+      'Non-profit association (1901 Act). Concrete field actions to share the Gospel, support through prayer, and accompany everyone with kindness.',
+    joinCta: 'Become a member →',
+    navTitle: 'Navigation',
+    homeLink: 'Home',
+    faqLink: 'FAQ',
+    participateTitle: 'Get Involved',
+    membershipYear: 'Membership',
+    volunteering: 'Volunteering',
+    donate: 'Make a donation',
+    infoTitle: 'Stay Informed',
+    newsletterLead:
+      'Receive updates on our missions, live broadcasts, and outreach schedule.',
+    newsletterSuccess: '✓ Subscription registered successfully.',
+    newsletterPlaceholder: 'your.email@domain.com',
+    newsletterAria: 'Your email address',
+    newsletterRequired: 'Please enter your email address.',
+    newsletterInvalid: 'Invalid email address.',
+    copyright: 'TheGlory Association. Registered non-profit.',
+    legal: 'Legal notice',
+    statutes: 'Association statutes',
+    privacy: 'Privacy policy',
+  },
+  membershipModal: {
+    titleJoin: 'Join the TheGlory Association',
+    titleSuccess: 'Welcome among us!',
+    intro:
+      'Take part in the mission of TheGlory. Fill out this form so our team can welcome and guide you.',
+    fullNameLabel: 'Full name *',
+    fullNamePlaceholder: 'Your first and last name',
+    fullNameRequired: 'Please enter your full name.',
+    fullNameMin: 'Name must be at least 2 characters long.',
+    emailLabel: 'Email address *',
+    emailPlaceholder: 'your.email@domain.com',
+    emailRequired: 'Please enter your email address.',
+    emailInvalid: 'Please enter a valid email address.',
+    phoneLabel: 'Phone number',
+    phonePlaceholder: 'Your phone number for a callback (optional)',
+    phoneInvalid: 'Please enter a valid phone number.',
+    roleLabel: 'Desired type of commitment *',
+    roleRequired: 'Please select a type of commitment.',
+    roleNames: {
+      Bénévole: 'Volunteer',
+      Adhérent: 'Active Member',
+      "Membre d'honneur": 'Honorary Member',
+    },
+    options: [
+      {
+        value: 'Bénévole',
+        label: 'Volunteer — Field commitment (evangelization & prayers)',
+      },
+      {
+        value: 'Adhérent',
+        label: 'Active Member — Official status (general assembly & vote)',
+      },
+      {
+        value: "Membre d'honneur",
+        label: 'Honorary Member — Patronage & material support',
+      },
+    ],
+    motivationLabel: 'Your motivation / availability (optional)',
+    motivationPlaceholder:
+      'Tell us about your journey, your availability, or the pillar (evangelization, prayers, support) you wish to join...',
+    motivationMax: 'Your message cannot exceed 1000 characters.',
+    submit: 'Confirm my membership request',
+    successHeading: 'Membership request submitted!',
+    successThankYou: 'Thank you',
+    successBodyMiddle: 'Our team will review your application as',
+    successBodyEnd: 'and contact you within 48 hours at',
+  },
+};

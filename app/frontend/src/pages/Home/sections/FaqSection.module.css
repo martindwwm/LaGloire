@@ -1,0 +1,79 @@
+.faqAccordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faqItem {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.faqItem:hover,
+.faqItemOpen {
+  border-color: var(--border-focus);
+}
+
+.faqItemOpen {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.faqQuestion {
+  width: 100%;
+  padding: 18px 22px;
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.faqIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition:
+    transform 300ms var(--ease-out-expo),
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.faqIconOpen {
+  transform: rotate(45deg);
+  background: var(--gold-badge-bg);
+  border-color: var(--gold-badge-border);
+}
+
+.faqCollapseInner {
+  overflow: hidden;
+}
+
+.faqAnswer {
+  padding: 0 22px 18px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}

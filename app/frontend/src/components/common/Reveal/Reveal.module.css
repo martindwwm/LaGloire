@@ -1,0 +1,31 @@
+.reveal {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity var(--reveal-duration, 1050ms) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 1050ms) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    filter var(--reveal-duration, 1050ms) var(--ease-out-expo) var(--reveal-delay, 0ms);
+  filter: blur(4px);
+}
+
+.up {
+  transform: translate3d(0, 34px, 0);
+}
+
+.left {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.right {
+  transform: translate3d(36px, 0, 0);
+}
+
+.scale {
+  transform: scale(0.94) translate3d(0, 20px, 0);
+}
+
+.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}

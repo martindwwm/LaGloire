@@ -1,0 +1,45 @@
+.header {
+  max-width: 680px;
+  margin-bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-light);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.title {
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.18;
+}
+
+.accentLine {
+  width: 56px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.45);
+}
+
+.subtitle {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-top: 2px;
+}

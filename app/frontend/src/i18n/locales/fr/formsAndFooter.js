@@ -1,0 +1,118 @@
+export const frFormsAndFooter = {
+  contact: {
+    tag: 'CONTACT',
+    title: 'Nous contacter',
+    subtitle:
+      'Pour toute demande de renseignement, demande de prière ou proposition d’intervention.',
+    details: [
+      { label: 'Siège social', value: 'Paris' },
+      {
+        label: 'Courrier électronique',
+        value: 'contact@lagloire.asso.fr',
+        href: 'mailto:contact@lagloire.asso.fr',
+      },
+      {
+        label: 'Permanence téléphonique',
+        value: '01 42 00 00 00 (Lundi au Vendredi, 9h — 18h)',
+        href: 'tel:+33142000000',
+      },
+      {
+        label: 'Statut juridique',
+        value: 'Association régie par la loi du 1er juillet 1901',
+      },
+    ],
+    form: {
+      nameLabel: 'Nom et prénom *',
+      namePlaceholder: 'Votre nom complet',
+      nameRequired: 'Veuillez indiquer votre nom.',
+      nameMin: 'Le nom doit comporter au moins 2 caractères.',
+      emailLabel: 'Adresse email *',
+      emailPlaceholder: 'votre.adresse@email.fr',
+      emailRequired: 'Veuillez renseigner votre adresse email.',
+      emailInvalid: 'Veuillez saisir une adresse email valide.',
+      messageLabel: 'Objet et message *',
+      messagePlaceholder:
+        'Écrivez votre message, demande de prière ou question...',
+      messageRequired: 'Veuillez saisir votre message.',
+      messageMin: 'Votre message doit contenir au moins 10 caractères.',
+      submitting: 'Envoi en cours...',
+      submit: 'Envoyer le message',
+      successTitle: 'Message transmis',
+      successTextBefore: 'Merci',
+      successTextAfter:
+        'Votre demande a été enregistrée et transmise à notre équipe.',
+      sendAnother: 'Envoyer un autre message',
+    },
+  },
+  footer: {
+    brandDesc:
+      "Association loi 1901 à but non lucratif. Actions concrètes de terrain pour partager l'Évangile, accompagner dans la prière et soutenir chacun avec bienveillance.",
+    joinCta: 'Devenir membre →',
+    navTitle: 'Navigation',
+    homeLink: 'Accueil',
+    faqLink: 'Questions fréquentes',
+    participateTitle: 'Participer',
+    membershipYear: 'Adhésion',
+    volunteering: 'Bénévolat',
+    donate: 'Faire un don',
+    infoTitle: 'Information',
+    newsletterLead:
+      'Recevez les actualités de nos actions, diffusions en direct et calendrier de nos permanences.',
+    newsletterSuccess: '✓ Inscription enregistrée avec succès.',
+    newsletterPlaceholder: 'votre.adresse@email.fr',
+    newsletterAria: 'Votre adresse email',
+    newsletterRequired: 'Veuillez saisir votre adresse email.',
+    newsletterInvalid: 'Adresse email invalide.',
+    copyright: 'Association LaGloire. Enregistrée en préfecture.',
+    legal: 'Mentions légales',
+    statutes: "Statuts de l'association",
+    privacy: 'Confidentialité',
+  },
+  membershipModal: {
+    titleJoin: 'Rejoindre l’association LaGloire',
+    titleSuccess: 'Bienvenue parmi nous !',
+    intro:
+      'Prenez part à la mission de LaGloire. Renseignez ce formulaire afin que notre équipe puisse vous accueillir et vous accompagner.',
+    fullNameLabel: 'Nom et prénom *',
+    fullNamePlaceholder: 'Votre nom et prénom',
+    fullNameRequired: 'Veuillez indiquer votre nom complet.',
+    fullNameMin: 'Le nom doit comporter au moins 2 caractères.',
+    emailLabel: 'Adresse email *',
+    emailPlaceholder: 'votre.adresse@email.fr',
+    emailRequired: 'Veuillez renseigner votre adresse email.',
+    emailInvalid: 'Veuillez saisir une adresse email valide.',
+    phoneLabel: 'Numéro de téléphone',
+    phonePlaceholder: 'Votre numéro pour être rappelé (facultatif)',
+    phoneInvalid: 'Veuillez saisir un numéro de téléphone valide.',
+    roleLabel: "Type d'engagement souhaité *",
+    roleRequired: "Veuillez choisir un type d'engagement.",
+    roleNames: {
+      Bénévole: 'Bénévole',
+      Adhérent: 'Adhérent',
+      "Membre d'honneur": "Membre d'honneur",
+    },
+    options: [
+      {
+        value: 'Bénévole',
+        label: 'Bénévole — Engagement terrain (évangélisation & prières)',
+      },
+      {
+        value: 'Adhérent',
+        label: 'Adhérent — Statut officiel (assemblée générale & vote)',
+      },
+      {
+        value: "Membre d'honneur",
+        label: "Membre d'honneur — Mécénat & soutien matériel",
+      },
+    ],
+    motivationLabel: 'Votre démarche / disponibilités (optionnel)',
+    motivationPlaceholder:
+      'Parlez-nous de votre démarche, de vos disponibilités ou du pôle (évangélisation, prières, soutien) que vous souhaitez rejoindre...',
+    motivationMax: 'Votre message ne peut pas dépasser 1000 caractères.',
+    submit: "Confirmer ma demande d'adhésion",
+    successHeading: "Demande d'adhésion transmise !",
+    successThankYou: 'Merci',
+    successBodyMiddle: 'Notre équipe étudiera votre démarche en tant que',
+    successBodyEnd: "et vous contactera sous 48h à l'adresse",
+  },
+};

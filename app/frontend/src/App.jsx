@@ -1,122 +1,123 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Layout } from './components/layout/Layout';
+import { HomePage } from './pages/Home/HomePage';
+import {
+  DEFAULT_DONATION_TYPE,
+  DEFAULT_MEMBERSHIP_TIER,
+  MEMBERSHIP_TIERS,
+} from './utils/constants';
+import { scrollToElement, scrollToY } from './utils/smoothScroll';
 
-function App() {
-  const [count, setCount] = useState(0)
+const DonationPage = lazy(() =>
+  import('./pages/Donation/DonationPage').then((m) => ({
+    default: m.DonationPage,
+  }))
+);
+const MembershipModal = lazy(() =>
+  import('./components/membership/MembershipModal').then((m) => ({
+    default: m.MembershipModal,
+  }))
+);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function getInitialPage() {
+  return window.location.pathname === '/don' ? 'donation' : 'home';
 }
 
-export default App
+/**
+ * Application LaGloire - Site officiel de l'association.
+ */
+export default function App() {
+  const [currentPage, setCurrentPage] = useState(getInitialPage);
+  const [donationType, setDonationType] = useState(DEFAULT_DONATION_TYPE);
+
+  const [isMembershipOpen, setIsMembershipOpen] = useState(false);
+  const [membershipTier, setMembershipTier] = useState(DEFAULT_MEMBERSHIP_TIER);
+
+  // Synchronisation avec les boutons Précédent / Suivant du navigateur
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPage(
+        window.location.pathname === '/don' ? 'donation' : 'home'
+      );
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleOpenDonation = (type = DEFAULT_DONATION_TYPE) => {
+    setDonationType(typeof type === 'string' ? type : DEFAULT_DONATION_TYPE);
+    setCurrentPage('donation');
+    if (window.location.pathname !== '/don') {
+      window.history.pushState({}, '', '/don');
+    }
+  };
+
+  const handleNavigateHome = (targetSectionId) => {
+    setCurrentPage('home');
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+
+    window.setTimeout(() => {
+      const cleanId =
+        typeof targetSectionId === 'string'
+          ? targetSectionId.replace(/^#/, '')
+          : '';
+      if (!cleanId || cleanId === 'hero') {
+        scrollToY(0);
+        return;
+      }
+      const element = document.getElementById(cleanId);
+      if (element) {
+        scrollToElement(element);
+      }
+    }, 60);
+  };
+
+  const handleOpenMembership = (tier = DEFAULT_MEMBERSHIP_TIER) => {
+    if (tier === MEMBERSHIP_TIERS.DONOR) {
+      handleOpenDonation();
+      return;
+    }
+    setMembershipTier(
+      typeof tier === 'string' ? tier : DEFAULT_MEMBERSHIP_TIER
+    );
+    setIsMembershipOpen(true);
+  };
+
+  const handleCloseMembership = () => {
+    setIsMembershipOpen(false);
+  };
+
+  return (
+    <Layout
+      currentPage={currentPage}
+      onNavigateHome={handleNavigateHome}
+      onOpenMembership={handleOpenMembership}
+      onOpenDonation={handleOpenDonation}
+    >
+      {currentPage === 'donation' ? (
+        <Suspense fallback={null}>
+          <DonationPage
+            defaultDonationType={donationType}
+            onBackHome={() => handleNavigateHome('hero')}
+          />
+        </Suspense>
+      ) : (
+        <HomePage
+          onOpenMembership={handleOpenMembership}
+          onOpenDonation={handleOpenDonation}
+        />
+      )}
+
+      {/* Modale d'adhésion interactive accessible depuis toute la page */}
+      <Suspense fallback={null}>
+        <MembershipModal
+          isOpen={isMembershipOpen}
+          onClose={handleCloseMembership}
+          defaultTier={membershipTier}
+        />
+      </Suspense>
+    </Layout>
+  );
+}

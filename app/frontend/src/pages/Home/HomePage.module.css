@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Styles de structure et boutons partagés — Landing Page LaGloire
+   ========================================================================== */
+
+.section {
+  padding: var(--section-space) 24px;
+  position: relative;
+}
+
+.sectionAlt {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.btnOrderNow {
+  background-color: #ffffff;
+  color: #070e24;
+  border: none;
+  padding: 11px 22px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color var(--transition),
+    transform 260ms var(--ease-out-expo),
+    box-shadow 260ms var(--ease-out-expo);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.btnOrderNow:hover {
+  background-color: #fef08a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(234, 179, 8, 0.42);
+}
+
+.btnBookTable {
+  background-color: rgba(13, 25, 56, 0.72);
+  color: #ffffff;
+  border: 1px solid var(--border-default);
+  padding: 11px 22px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform 260ms var(--ease-out-expo),
+    box-shadow 260ms var(--ease-out-expo);
+}
+
+.btnBookTable:hover {
+  background-color: #14244d;
+  border-color: var(--gold-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 600px) {
+  .btnOrderNow,
+  .btnBookTable {
+    width: 100%;
+  }
+}
