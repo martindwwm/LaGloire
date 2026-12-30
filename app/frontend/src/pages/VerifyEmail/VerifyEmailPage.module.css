@@ -1,0 +1,90 @@
+.pageSection {
+  min-height: 62vh;
+  padding: calc(var(--navbar-height) + 48px) 20px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 36px 32px;
+  border-radius: var(--radius-lg);
+  background: rgba(13, 25, 56, 0.85);
+  box-shadow: var(--shadow-elevated);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.iconNeutral,
+.iconSuccess,
+.iconError {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconNeutral {
+  background: var(--gold-badge-bg);
+  color: var(--gold-soft);
+}
+
+.iconSuccess {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+}
+
+.iconError {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+}
+
+.spinner {
+  animation: verifySpin 0.9s linear infinite;
+}
+
+@keyframes verifySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}

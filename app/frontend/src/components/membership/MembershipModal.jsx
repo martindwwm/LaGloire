@@ -1,114 +1,75 @@
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Modal, Button } from '../common';
+import { useAuthUser } from '../../hooks/useAuthUser';
 import { DEFAULT_MEMBERSHIP_TIER } from '../../utils/constants';
+import { Button, Modal } from '../common';
+import { MemberLoginForm } from './MemberLoginForm';
+import { MemberProfileView } from './MemberProfileView';
+import { MembershipAuthTabs } from './MembershipAuthTabs';
 import { MembershipFormFields } from './MembershipFormFields';
+import { useMembershipForm } from './useMembershipForm';
 import styles from './MembershipModal.module.css';
 
 export function MembershipModal({
   isOpen,
   onClose,
   defaultTier = DEFAULT_MEMBERSHIP_TIER,
+  initialTab = 'register',
+  onOpenMemberSpace,
 }) {
   const { t } = useTranslation();
-  const [submittedData, setSubmittedData] = useState(null);
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    mode: 'onTouched',
-    defaultValues: {
-      fullName: '',
-      email: '',
-      phone: '',
-      role: defaultTier,
-      motivation: '',
-    },
-  });
+  const { user, logout } = useAuthUser();
+  const [activeTab, setActiveTab] = useState(initialTab);
 
   useEffect(() => {
-    if (isOpen && defaultTier) {
-      setValue('role', defaultTier, { shouldValidate: false });
+    if (isOpen) {
+      setActiveTab(initialTab);
     }
-  }, [isOpen, defaultTier, setValue]);
+  }, [isOpen, initialTab]);
 
-  const onSubmit = async (data) => {
-    await new Promise((resolve) => window.setTimeout(resolve, 650));
-    setSubmittedData(data);
-  };
-
-  const handleCloseModal = () => {
-    setSubmittedData(null);
-    reset({
-      fullName: '',
-      email: '',
-      phone: '',
-      role: defaultTier,
-      motivation: '',
-    });
+  const handleAuthSuccess = () => {
     onClose();
+    onOpenMemberSpace?.();
   };
+
+  const { register, watch, getValues, errors, isSubmitting, serverError, onSubmit, close } = useMembershipForm({
+    isOpen,
+    defaultTier,
+    onClose,
+    onSuccess: handleAuthSuccess,
+  });
+
+  const title = user
+    ? t('membershipModal.titleProfile')
+    : activeTab === 'login'
+      ? t('membershipModal.titleLogin')
+      : t('membershipModal.titleJoin');
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleCloseModal}
-      title={
-        submittedData
-          ? t('membershipModal.titleSuccess')
-          : t('membershipModal.titleJoin')
-      }
-    >
-      {submittedData ? (
-        <div className={styles.successBox}>
-          <div className={styles.successIcon} aria-hidden="true">
-            ✓
-          </div>
-          <h3 className={styles.successTitle}>
-            {t('membershipModal.successHeading')}
-          </h3>
-          <p className={styles.successText}>
-            {t('membershipModal.successThankYou')}{' '}
-            <strong>{submittedData.fullName}</strong> !{' '}
-            {t('membershipModal.successBodyMiddle')}{' '}
-            <strong>
-              {t('membershipModal.roleNames', { returnObjects: true })[
-                submittedData.role
-              ] || submittedData.role}
-            </strong>{' '}
-            {t('membershipModal.successBodyEnd')}{' '}
-            <code className={styles.emailCode}>{submittedData.email}</code>.
-          </p>
-          <Button
-            variant="primary"
-            onClick={handleCloseModal}
-            className={styles.closeAction}
-          >
-            {t('common.close')}
-          </Button>
-        </div>
+    <Modal isOpen={isOpen} onClose={close} title={title} size="wide">
+      {user ? (
+        <MemberProfileView user={user} onLogout={logout} onClose={close} onOpenMemberSpace={onOpenMemberSpace} />
       ) : (
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
-        >
-          <p className={styles.introText}>{t('membershipModal.intro')}</p>
-          <MembershipFormFields register={register} errors={errors} />
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            isLoading={isSubmitting}
-          >
-            {t('membershipModal.submit')}
-          </Button>
-        </form>
+        <>
+          <MembershipAuthTabs activeTab={activeTab} onSelectTab={setActiveTab} />
+          {activeTab === 'login' ? (
+            <MemberLoginForm onSuccess={handleAuthSuccess} />
+          ) : (
+            <form className={styles.form} onSubmit={onSubmit} noValidate>
+              <p className={styles.introText}>{t('membershipModal.intro')}</p>
+              {serverError && <div className={styles.serverError} role="alert">{serverError}</div>}
+              <MembershipFormFields
+                register={register}
+                watch={watch}
+                getValues={getValues}
+                errors={errors}
+              />
+              <Button type="submit" variant="primary" size="md" isLoading={isSubmitting}>
+                {t('membershipModal.submit')}
+              </Button>
+            </form>
+          )}
+        </>
       )}
     </Modal>
   );

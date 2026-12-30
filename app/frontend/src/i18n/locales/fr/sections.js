@@ -61,7 +61,7 @@ export const frSections = {
         items: [
           'Prières de supplications',
           'Prières de combats',
-          "Prières d'intervention divine",
+          'Prières de restitution, restauration, etc.',
         ],
       },
       {
@@ -127,6 +127,32 @@ export const frSections = {
         title: 'La puissance de la délivrance et de la grâce de Dieu',
       },
     ],
+  },
+  upcomingBook: {
+    tag: 'À VENIR',
+    titleStart: 'Deux livres,',
+    titleHighlight: 'un même but',
+    lead: 'Découvrez prochainement en librairie deux ouvrages complémentaires signés Séraphine Esso, conçus pour édifier votre foi, restaurer votre identité et éclairer votre histoire familiale.',
+    books: [
+      {
+        title: 'Mes Racines — Family Tree',
+        description:
+          'Retracer son arbre familial, comprendre l’histoire de sa lignée et transmettre un héritage restauré aux générations futures.',
+      },
+      {
+        title: 'La Beauté selon Dieu',
+        description:
+          'Découvrir et valoriser la véritable beauté du cœur et de l’esprit, celle qui transforme et demeure aux yeux de Dieu.',
+      },
+    ],
+    notifyCta: 'Être informé de la sortie →',
+    notifyPlaceholder: 'Votre adresse email…',
+    notifySubmit: 'M’alerter',
+    notifySending: 'Inscription…',
+    notifyInvalidEmail: 'Veuillez saisir une adresse email valide.',
+    notifySuccessToast: 'Vous êtes inscrit à l’alerte de sortie des livres !',
+    notifyConfirmed: 'Parfait ! Vous serez prévenu dès la sortie des ouvrages.',
+    releaseNote: 'Parution prochaine · Précommandes bientôt ouvertes',
   },
   membership: {
     tag: 'REJOINDRE',

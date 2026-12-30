@@ -39,6 +39,15 @@ export const frDonation = {
     prayerMax: 'Votre message ne peut pas dépasser 1000 caractères.',
     summaryPaymentPrefix: 'Règlement par',
     submitPrefix: 'Valider —',
+    payWithStripePrefix: 'Payer via Stripe —',
+    conversionNotice: 'Montant débité via Stripe : {{charged}} (taux de référence BCE)',
+    conversionLoading: 'Calcul de la conversion en cours…',
+    registeredToast: 'Don enregistré (Réf. {{reference}})',
+    checkoutSuccessToast: 'Paiement confirmé ! Merci pour votre don (Réf. {{reference}}).',
+    checkoutPendingToast: 'Don enregistré, confirmation du paiement en cours (Réf. {{reference}}).',
+    checkoutCancelledToast: 'Paiement annulé. Vous pouvez modifier votre don ou réessayer.',
+    checkoutVerifyError: 'Impossible de vérifier le statut du paiement.',
+    submitError: 'Impossible d’enregistrer le don.',
     types: {
       tithe: {
         label: 'Dîme',
@@ -49,6 +58,11 @@ export const frDonation = {
         label: 'Offrande',
         description:
           'Don libre apporté avec joie et bienveillance, selon ce que chacun a résolu dans son cœur.',
+      },
+      sacrifice: {
+        label: 'Sacrifice',
+        description:
+          'Acte de foi et de consécration particulière présenté devant le Seigneur.',
       },
       thanksgiving: {
         label: 'Action de grâce',
@@ -66,6 +80,21 @@ export const frDonation = {
           'Aide matérielle et soutien fraternel destinés aux personnes et familles en difficulté.',
       },
     },
+    sacrificeSubtypeLabel: 'Choisir le type de sacrifice :',
+    sacrificeSubtypes: {
+      redemption: {
+        label: 'Sacrifice de rachat',
+        shortLabel: 'De rachat',
+        description:
+          'Offrande présentée devant Dieu pour le rachat de son âme ou de sa famille et l’annulation de toute réclamation spirituelle.',
+      },
+      altar: {
+        label: "Sacrifice d'autel",
+        shortLabel: "D'autel",
+        description:
+          'Sacrifice d’alliance déposé sur l’autel pour sceller une prière ou un engagement devant Dieu.',
+      },
+    },
     frequencies: {
       single: 'Don unique',
       once: 'Don ponctuel',
@@ -74,7 +103,6 @@ export const frDonation = {
     payments: {
       card: 'Carte bancaire',
       transfer: 'Virement bancaire',
-      paypal: 'PayPal',
     },
     currencies: {
       EUR: 'EUR (€) — Euro',
@@ -91,15 +119,38 @@ export const frDonation = {
       thankYou: 'Merci',
       messageMiddle:
         'pour votre générosité. Le récapitulatif et les instructions de règlement ont été préparés pour',
+      paidMessage:
+        'pour votre générosité. Votre paiement Stripe a bien été confirmé.',
+      pendingMessage:
+        'pour votre générosité. Votre paiement est en cours de confirmation.',
+      genericMessage:
+        'pour votre générosité. Votre don a bien été pris en compte.',
       returnHome: "Retourner à l'accueil",
       newDonation: 'Effectuer un autre don',
       refLabel: 'Référence',
       typeLabel: 'Type de don',
       amountFreqLabel: 'Montant & fréquence',
+      chargedLabel: 'Montant débité (Stripe)',
       paymentLabel: 'Mode de règlement',
       taxLabel: 'Reçu fiscal (loi 1901)',
       taxYes: 'Demandé (66% déductible)',
       taxNo: 'Non demandé',
+    },
+    bankTransfer: {
+      title: 'Coordonnées bancaires pour votre virement',
+      subtitle: 'Indiquez impérativement la référence ci-dessous dans le motif du virement.',
+      holderLabel: 'Titulaire',
+      bankLabel: 'Banque',
+      ibanLabel: 'IBAN',
+      bicLabel: 'BIC / SWIFT',
+      referenceLabel: 'Référence (motif)',
+      copyBtn: 'Copier',
+      copiedBtn: 'Copié ✓',
+      closeBtn: 'Fermer',
+      copiedToast: 'Copié dans le presse-papiers.',
+      copyErrorToast: 'Impossible de copier automatiquement.',
+      footnote:
+        'Un e-mail récapitulatif avec ces coordonnées vous a également été envoyé. Votre don sera validé dès réception du virement sur le compte de l’association.',
     },
     trust: [
       {

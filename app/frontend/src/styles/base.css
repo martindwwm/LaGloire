@@ -19,6 +19,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--bg-elevated) var(--bg-deep);
   scrollbar-width: thin;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Le moteur de défilement fluide (utils/smoothScroll) pilote lui-même
@@ -27,8 +29,17 @@ html.has-smooth-scroll {
   scroll-behavior: auto;
 }
 
+/* Verrouillage complet du défilement lorsqu'une modale est ouverte. */
+html[data-scroll-locked='true'],
+html[data-scroll-locked='true'] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   font-family: var(--font-sans);
   background-color: var(--bg-main);
   background-image:
@@ -41,7 +52,8 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+  position: relative;
 }
 
 h1,
@@ -69,6 +81,10 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+textarea {
+  resize: none;
 }
 
 ::selection {

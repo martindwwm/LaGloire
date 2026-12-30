@@ -1,0 +1,94 @@
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.rangeInfo {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.pageList {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.navBtn,
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.pageBtn {
+  padding: 0 0.45rem;
+}
+
+.navBtn:hover:not(:disabled),
+.pageBtn:hover:not(:disabled) {
+  border-color: var(--gold-badge-border);
+  background: var(--bg-card-hover);
+  color: var(--gold-light);
+}
+
+.navBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pageBtnActive {
+  background: var(--gradient-gold);
+  border-color: transparent;
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-gold);
+}
+
+.pageBtnActive:hover:not(:disabled) {
+  background: var(--gradient-gold);
+  color: var(--text-inverse);
+  border-color: transparent;
+}
+
+.ellipsis {
+  padding: 0 0.3rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .paginationBar {
+    justify-content: center;
+  }
+
+  .navBtnLabel {
+    display: none;
+  }
+}

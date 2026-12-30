@@ -1,123 +1,142 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { AppToaster, CookieConsentManager } from './components/common';
 import { Layout } from './components/layout/Layout';
+import { useMembershipModal } from './hooks/useMembershipModal';
+import { PAGES, ROUTES, usePageRouter } from './hooks/usePageRouter';
 import { HomePage } from './pages/Home/HomePage';
-import {
-  DEFAULT_DONATION_TYPE,
-  DEFAULT_MEMBERSHIP_TIER,
-  MEMBERSHIP_TIERS,
-} from './utils/constants';
-import { scrollToElement, scrollToY } from './utils/smoothScroll';
 
 const DonationPage = lazy(() =>
-  import('./pages/Donation/DonationPage').then((m) => ({
-    default: m.DonationPage,
-  }))
+  import('./pages/Donation/DonationPage').then((m) => ({ default: m.DonationPage }))
+);
+const MemberSpacePage = lazy(() =>
+  import('./pages/MemberSpace/MemberSpacePage').then((m) => ({ default: m.MemberSpacePage }))
+);
+const AdminSpacePage = lazy(() =>
+  import('./pages/AdminSpace/AdminSpacePage').then((m) => ({ default: m.AdminSpacePage }))
+);
+const ResetPasswordPage = lazy(() =>
+  import('./pages/ResetPassword/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage }))
+);
+const VerifyEmailPage = lazy(() =>
+  import('./pages/VerifyEmail/VerifyEmailPage').then((m) => ({ default: m.VerifyEmailPage }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/Legal/LegalPage').then((m) => ({ default: m.LegalPage }))
 );
 const MembershipModal = lazy(() =>
-  import('./components/membership/MembershipModal').then((m) => ({
-    default: m.MembershipModal,
-  }))
+  import('./components/membership/MembershipModal').then((m) => ({ default: m.MembershipModal }))
 );
 
-function getInitialPage() {
-  return window.location.pathname === '/don' ? 'donation' : 'home';
-}
-
 /**
- * Application LaGloire - Site officiel de l'association.
+ * Application LaGloire :
+ * - `/espace-membre` est rendu en pleine page autonome (sans Navbar ni Footer du site vitrine).
+ * - `/` et `/don` utilisent le `<Layout>` public.
  */
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(getInitialPage);
-  const [donationType, setDonationType] = useState(DEFAULT_DONATION_TYPE);
-
-  const [isMembershipOpen, setIsMembershipOpen] = useState(false);
-  const [membershipTier, setMembershipTier] = useState(DEFAULT_MEMBERSHIP_TIER);
-
-  // Synchronisation avec les boutons Précédent / Suivant du navigateur
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPage(
-        window.location.pathname === '/don' ? 'donation' : 'home'
-      );
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  const handleOpenDonation = (type = DEFAULT_DONATION_TYPE) => {
-    setDonationType(typeof type === 'string' ? type : DEFAULT_DONATION_TYPE);
-    setCurrentPage('donation');
-    if (window.location.pathname !== '/don') {
-      window.history.pushState({}, '', '/don');
-    }
-  };
-
-  const handleNavigateHome = (targetSectionId) => {
-    setCurrentPage('home');
-    if (window.location.pathname !== '/') {
-      window.history.pushState({}, '', '/');
-    }
-
-    window.setTimeout(() => {
-      const cleanId =
-        typeof targetSectionId === 'string'
-          ? targetSectionId.replace(/^#/, '')
-          : '';
-      if (!cleanId || cleanId === 'hero') {
-        scrollToY(0);
-        return;
-      }
-      const element = document.getElementById(cleanId);
-      if (element) {
-        scrollToElement(element);
-      }
-    }, 60);
-  };
-
-  const handleOpenMembership = (tier = DEFAULT_MEMBERSHIP_TIER) => {
-    if (tier === MEMBERSHIP_TIERS.DONOR) {
-      handleOpenDonation();
-      return;
-    }
-    setMembershipTier(
-      typeof tier === 'string' ? tier : DEFAULT_MEMBERSHIP_TIER
-    );
-    setIsMembershipOpen(true);
-  };
-
-  const handleCloseMembership = () => {
-    setIsMembershipOpen(false);
-  };
+  const { currentPage, donationType, openDonation, openMemberSpace, navigateHome } = usePageRouter();
+  const membership = useMembershipModal(openDonation);
 
   return (
-    <Layout
-      currentPage={currentPage}
-      onNavigateHome={handleNavigateHome}
-      onOpenMembership={handleOpenMembership}
-      onOpenDonation={handleOpenDonation}
-    >
-      {currentPage === 'donation' ? (
-        <Suspense fallback={null}>
-          <DonationPage
-            defaultDonationType={donationType}
-            onBackHome={() => handleNavigateHome('hero')}
-          />
-        </Suspense>
-      ) : (
-        <HomePage
-          onOpenMembership={handleOpenMembership}
-          onOpenDonation={handleOpenDonation}
-        />
-      )}
+    <>
+      <AppToaster />
+      <CookieConsentManager />
 
-      {/* Modale d'adhésion interactive accessible depuis toute la page */}
+      <Suspense fallback={null}>
+        <Routes>
+          <Route
+            path={ROUTES[PAGES.adminSpace]}
+            element={<AdminSpacePage onBackHome={() => navigateHome('hero')} />}
+          />
+          <Route
+            path={ROUTES[PAGES.memberSpace]}
+            element={
+              <MemberSpacePage
+                onBackHome={() => navigateHome('hero')}
+                onOpenDonation={openDonation}
+                onOpenMembership={membership.open}
+              />
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.donation]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <DonationPage defaultDonationType={donationType} onBackHome={() => navigateHome('hero')} />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.resetPassword]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <ResetPasswordPage
+                  onSuccess={openMemberSpace}
+                  onBackHome={() => navigateHome('hero')}
+                  onRequestNewLink={() => {
+                    navigateHome('hero');
+                    membership.open(undefined, 'login');
+                  }}
+                />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.verifyEmail]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <VerifyEmailPage
+                  onOpenMemberSpace={openMemberSpace}
+                  onBackHome={() => navigateHome('hero')}
+                />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.legal]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <LegalPage docType="legal" onBackHome={() => navigateHome('hero')} />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.statutes]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <LegalPage docType="statutes" onBackHome={() => navigateHome('hero')} />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.privacy]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <LegalPage docType="privacy" onBackHome={() => navigateHome('hero')} />
+              </Layout>
+            }
+          />
+          <Route
+            path={ROUTES[PAGES.home]}
+            element={
+              <Layout currentPage={currentPage} onNavigateHome={navigateHome} onOpenMembership={membership.open} onOpenDonation={openDonation} onOpenMemberSpace={openMemberSpace}>
+                <HomePage onOpenMembership={membership.open} onOpenDonation={openDonation} />
+              </Layout>
+            }
+          />
+          <Route path="*" element={<Navigate to={ROUTES[PAGES.home]} replace />} />
+        </Routes>
+      </Suspense>
+
       <Suspense fallback={null}>
         <MembershipModal
-          isOpen={isMembershipOpen}
-          onClose={handleCloseMembership}
-          defaultTier={membershipTier}
+          isOpen={membership.isOpen}
+          onClose={membership.close}
+          defaultTier={membership.tier}
+          initialTab={membership.initialTab}
+          onOpenMemberSpace={openMemberSpace}
         />
       </Suspense>
-    </Layout>
+    </>
   );
 }

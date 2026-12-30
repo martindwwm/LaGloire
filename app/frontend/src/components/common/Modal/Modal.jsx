@@ -16,13 +16,18 @@ export function Modal({ isOpen, onClose, title, size = 'md', children }) {
       if (e.key === 'Escape') onClose();
     };
 
-    document.body.style.overflow = 'hidden';
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const previousPaddingRight = document.body.style.paddingRight;
+
     document.documentElement.setAttribute('data-scroll-locked', 'true');
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
       document.documentElement.removeAttribute('data-scroll-locked');
+      document.body.style.paddingRight = previousPaddingRight;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -42,7 +47,11 @@ export function Modal({ isOpen, onClose, title, size = 'md', children }) {
           transition={{ duration: 0.24 }}
         >
           <motion.div
-            className={cx(styles.modal, size === 'lg' && styles.modalLg)}
+            className={cx(
+              styles.modal,
+              size === 'wide' && styles.modalWide,
+              size === 'lg' && styles.modalLg
+            )}
             data-native-scroll="true"
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, scale: 0.94, y: 24 }}

@@ -23,8 +23,9 @@ export function useYoutubeLiveStatus() {
       try {
         const data = await apiService.getLiveStatus();
         if (isMounted && data && typeof data.isLive === 'boolean') {
-          setIsLive(data.isLive || getFallbackLiveState());
-          setCustomLiveUrl(data.isLive && data.url ? data.url : null);
+          const liveNow = data.isLive || getFallbackLiveState();
+          setIsLive(liveNow);
+          setCustomLiveUrl(data.url || null);
         }
       } catch {
         // Garde l'état par défaut en cas d'indisponibilité réseau
@@ -40,8 +41,10 @@ export function useYoutubeLiveStatus() {
     };
   }, []);
 
+  const defaultUrl = isLive ? `${SITE.youtubeUrl}/live` : `${SITE.youtubeUrl}/streams`;
+
   return {
     isLive,
-    liveUrl: customLiveUrl || SITE.youtubeUrl,
+    liveUrl: customLiveUrl || defaultUrl,
   };
 }

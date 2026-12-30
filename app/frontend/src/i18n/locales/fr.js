@@ -1,3 +1,4 @@
+import { frCookies } from './fr/cookies';
 import { frDonation } from './fr/donation';
 import { frFormsAndFooter } from './fr/formsAndFooter';
 import { frHeroAndNav } from './fr/heroAndNav';
@@ -8,4 +9,5 @@ export const fr = {
   ...frSections,
   ...frFormsAndFooter,
   ...frDonation,
+  ...frCookies,
 };

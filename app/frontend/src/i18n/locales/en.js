@@ -1,3 +1,4 @@
+import { enCookies } from './en/cookies';
 import { enDonation } from './en/donation';
 import { enFormsAndFooter } from './en/formsAndFooter';
 import { enHeroAndNav } from './en/heroAndNav';
@@ -8,4 +9,5 @@ export const en = {
   ...enSections,
   ...enFormsAndFooter,
   ...enDonation,
+  ...enCookies,
 };

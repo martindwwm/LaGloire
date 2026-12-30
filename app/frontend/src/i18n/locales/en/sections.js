@@ -61,7 +61,7 @@ export const enSections = {
         items: [
           'Prayers of supplication',
           'Spiritual warfare prayers',
-          'Prayers for divine intervention',
+          'Prayers of restitution, restoration, etc.',
         ],
       },
       {
@@ -127,6 +127,32 @@ export const enSections = {
         title: 'The Power of Deliverance and the Grace of God',
       },
     ],
+  },
+  upcomingBook: {
+    tag: 'COMING SOON',
+    titleStart: 'Two books,',
+    titleHighlight: 'one shared purpose',
+    lead: 'Discover two upcoming complementary books by Séraphine Esso, designed to build up your faith, restore your identity, and shed light on your family history.',
+    books: [
+      {
+        title: 'Mes Racines — Family Tree',
+        description:
+          'Tracing your family tree, understanding your lineage, and passing on a restored heritage to future generations.',
+      },
+      {
+        title: 'La Beauté selon Dieu',
+        description:
+          'Discovering and cherishing the true beauty of the heart and spirit, the beauty that transforms and endures in God’s sight.',
+      },
+    ],
+    notifyCta: 'Get notified at launch →',
+    notifyPlaceholder: 'Your email address…',
+    notifySubmit: 'Notify me',
+    notifySending: 'Subscribing…',
+    notifyInvalidEmail: 'Please enter a valid email address.',
+    notifySuccessToast: 'You are subscribed to the book launch alert!',
+    notifyConfirmed: 'All set! You will be notified as soon as the books are released.',
+    releaseNote: 'Upcoming release · Pre-orders opening soon',
   },
   membership: {
     tag: 'JOIN US',

@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SPRING_SOFT } from '../../../utils/motion';
 import styles from './ScrollProgress.module.css';
@@ -22,9 +23,7 @@ export function ScrollProgress({ progress = 0, onScrollTop }) {
           whileTap={{ scale: 0.94 }}
           transition={SPRING_SOFT}
         >
-          <span className={styles.arrow} aria-hidden="true">
-            ↑
-          </span>
+          <ArrowUp size={20} strokeWidth={2.4} aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

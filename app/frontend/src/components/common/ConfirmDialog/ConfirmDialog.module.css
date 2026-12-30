@@ -1,0 +1,65 @@
+.message {
+  margin: 0 0 1.4rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.cancelBtn {
+  padding: 0.62rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.cancelBtn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold-badge-border);
+}
+
+.dangerBtn {
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.88), rgba(185, 28, 28, 0.95));
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.dangerBtn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.32);
+}
+
+.confirmBtn {
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--gradient-gold);
+  color: var(--text-inverse);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-gold);
+  transition: all var(--transition);
+}
+
+.confirmBtn:hover {
+  filter: brightness(1.05);
+}

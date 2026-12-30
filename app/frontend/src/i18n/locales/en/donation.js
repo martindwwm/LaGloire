@@ -39,6 +39,15 @@ export const enDonation = {
     prayerMax: 'Your message cannot exceed 1000 characters.',
     summaryPaymentPrefix: 'Payment via',
     submitPrefix: 'Confirm —',
+    payWithStripePrefix: 'Pay with Stripe —',
+    conversionNotice: 'Amount charged via Stripe: {{charged}} (ECB reference rate)',
+    conversionLoading: 'Calculating currency conversion…',
+    registeredToast: 'Donation registered (Ref. {{reference}})',
+    checkoutSuccessToast: 'Payment confirmed! Thank you for your gift (Ref. {{reference}}).',
+    checkoutPendingToast: 'Donation recorded, awaiting payment confirmation (Ref. {{reference}}).',
+    checkoutCancelledToast: 'Payment cancelled. You can edit your donation or try again.',
+    checkoutVerifyError: 'Unable to verify payment status.',
+    submitError: 'Unable to record the donation.',
     types: {
       tithe: {
         label: 'Tithe',
@@ -49,6 +58,11 @@ export const enDonation = {
         label: 'Offering',
         description:
           'Freewill gift brought with joy and kindness, as each one has decided in their heart.',
+      },
+      sacrifice: {
+        label: 'Sacrifice',
+        description:
+          'Special act of faith and consecration presented before the Lord.',
       },
       thanksgiving: {
         label: 'Thanksgiving',
@@ -66,6 +80,21 @@ export const enDonation = {
           'Material aid and fraternal support for individuals and families in need.',
       },
     },
+    sacrificeSubtypeLabel: 'Select the type of sacrifice:',
+    sacrificeSubtypes: {
+      redemption: {
+        label: 'Redemption sacrifice',
+        shortLabel: 'Of redemption',
+        description:
+          'Offering presented before God for the redemption of one’s soul or family and the cancellation of every spiritual claim.',
+      },
+      altar: {
+        label: 'Altar sacrifice',
+        shortLabel: 'Of the altar',
+        description:
+          'Covenant sacrifice laid upon the altar to seal a prayer or commitment before God.',
+      },
+    },
     frequencies: {
       single: 'Single gift',
       once: 'One-time gift',
@@ -74,7 +103,6 @@ export const enDonation = {
     payments: {
       card: 'Credit card',
       transfer: 'Bank transfer',
-      paypal: 'PayPal',
     },
     currencies: {
       EUR: 'EUR (€) — Euro',
@@ -91,15 +119,38 @@ export const enDonation = {
       thankYou: 'Thank you',
       messageMiddle:
         'for your generosity. The summary and payment instructions have been prepared for',
+      paidMessage:
+        'for your generosity. Your Stripe payment has been confirmed.',
+      pendingMessage:
+        'for your generosity. Your payment is being confirmed.',
+      genericMessage:
+        'for your generosity. Your donation has been recorded.',
       returnHome: 'Return to home',
       newDonation: 'Make another donation',
       refLabel: 'Reference',
       typeLabel: 'Gift type',
       amountFreqLabel: 'Amount & frequency',
+      chargedLabel: 'Amount charged (Stripe)',
       paymentLabel: 'Payment method',
       taxLabel: 'Tax receipt (1901 Act)',
       taxYes: 'Requested (66% deductible)',
       taxNo: 'Not requested',
+    },
+    bankTransfer: {
+      title: 'Bank details for your transfer',
+      subtitle: 'Please include the reference below in your wire transfer description.',
+      holderLabel: 'Account holder',
+      bankLabel: 'Bank',
+      ibanLabel: 'IBAN',
+      bicLabel: 'BIC / SWIFT',
+      referenceLabel: 'Reference (memo)',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied ✓',
+      closeBtn: 'Close',
+      copiedToast: 'Copied to clipboard.',
+      copyErrorToast: 'Unable to copy automatically.',
+      footnote:
+        'A summary email with these details has also been sent to you. Your donation will be verified as soon as the transfer reaches the association account.',
     },
     trust: [
       {
