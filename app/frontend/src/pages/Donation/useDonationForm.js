@@ -1,30 +1,26 @@
-import { useEffect, useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useCallback, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { apiService } from '../../api/endpoints';
+import { useChargeQuote } from '../../hooks/useChargeQuote';
+import { useCheckoutReturn } from '../../hooks/useCheckoutReturn';
 import {
-  DEFAULT_DONATION_CURRENCY,
+  CHECKOUT_ORIGINS,
   DEFAULT_DONATION_TYPE,
-  DONATION_CURRENCIES,
-  DONATION_PRESET_AMOUNTS,
+  DONATION_STATUSES,
 } from '../../utils/constants';
-
-const DEFAULT_VALUES = {
-  donationType: DEFAULT_DONATION_TYPE,
-  frequency: 'single',
-  currency: DEFAULT_DONATION_CURRENCY,
-  amount: 50,
-  paymentMethod: 'card',
-  fullName: '',
-  email: '',
-  phone: '',
-  address: '',
-  postalCode: '',
-  city: '',
-  wantsTaxReceipt: true,
-  isAnonymous: false,
-  prayerIntention: '',
-};
+import {
+  buildDefaultValues,
+  buildReceipt,
+  findCurrency,
+  getAmountForCurrency,
+  getTypeKeyPrefix,
+  toDonorSummary,
+  toReceiptDetails,
+  VALIDATE,
+} from './donationHelpers';
+import { useDonationWatch } from './hooks/useDonationWatch';
 
 export function useDonationForm(defaultDonationType = DEFAULT_DONATION_TYPE) {
   const { t } = useTranslation();
@@ -39,7 +35,7 @@ export function useDonationForm(defaultDonationType = DEFAULT_DONATION_TYPE) {
     formState: { errors, isSubmitting },
   } = useForm({
     mode: 'onTouched',
-    defaultValues: { ...DEFAULT_VALUES, donationType: defaultDonationType },
+    defaultValues: buildDefaultValues(defaultDonationType),
   });
 
   useEffect(() => {
@@ -52,64 +48,89 @@ export function useDonationForm(defaultDonationType = DEFAULT_DONATION_TYPE) {
     }
   }, [defaultDonationType, setValue]);
 
-  const selectedType = useWatch({ control, name: 'donationType' });
-  const selectedFrequency = useWatch({ control, name: 'frequency' });
-  const selectedCurrencyCode = useWatch({ control, name: 'currency' });
-  const rawAmount = useWatch({ control, name: 'amount' });
-  const selectedAmount = Number(rawAmount) || 0;
-  const selectedPayment = useWatch({ control, name: 'paymentMethod' });
-  const wantsTaxReceipt = useWatch({ control, name: 'wantsTaxReceipt' });
-  const isAnonymous = useWatch({ control, name: 'isAnonymous' });
+  const watched = useDonationWatch(control);
+  const { selectedAmount, activePresets } = watched;
 
-  const activeCurrencyMeta =
-    DONATION_CURRENCIES.find((item) => item.code === selectedCurrencyCode) ||
-    DONATION_CURRENCIES[0];
-  const activePresets = activeCurrencyMeta.presets || DONATION_PRESET_AMOUNTS;
+  const { quote: chargeQuote, isLoading: isQuoteLoading } = useChargeQuote(
+    watched.selectedAmount,
+    watched.selectedCurrencyCode,
+    watched.selectedPayment
+  );
+
+  const handleCheckoutSuccess = useCallback(
+    (details) => {
+      setReceipt(buildReceipt(details, null, t));
+      const isPaid = details.status === DONATION_STATUSES.PAID;
+      toast.success(
+        isPaid
+          ? t('donationPage.checkoutSuccessToast', { reference: details.reference })
+          : t('donationPage.checkoutPendingToast', { reference: details.reference })
+      );
+    },
+    [t]
+  );
+
+  const handleCheckoutCancelled = useCallback(() => {
+    toast(t('donationPage.checkoutCancelledToast'));
+  }, [t]);
+
+  const handleCheckoutError = useCallback(
+    (error) => {
+      toast.error(error?.message || t('donationPage.checkoutVerifyError'));
+    },
+    [t]
+  );
+
+  const { verifying: isVerifyingCheckout } = useCheckoutReturn({
+    onSuccess: handleCheckoutSuccess,
+    onCancelled: handleCheckoutCancelled,
+    onError: handleCheckoutError,
+  });
 
   const handleCurrencyChange = (event) => {
     const nextCode = event.target.value;
-    const nextCurrency =
-      DONATION_CURRENCIES.find((item) => item.code === nextCode) ||
-      DONATION_CURRENCIES[0];
-    const prevIdx = activePresets.indexOf(Number(selectedAmount));
-    setValue('currency', nextCode, { shouldValidate: true });
-    const nextAmt =
-      prevIdx !== -1 ? nextCurrency.presets[prevIdx] : nextCurrency.presets[1];
-    if (nextAmt) setValue('amount', nextAmt, { shouldValidate: true });
+    const nextCurrency = findCurrency(nextCode);
+    setValue('currency', nextCode, VALIDATE);
+    const nextAmt = getAmountForCurrency(activePresets, selectedAmount, nextCurrency);
+    if (nextAmt) setValue('amount', nextAmt, VALIDATE);
   };
 
+  const activeTypeLabel = t(
+    `${getTypeKeyPrefix(watched.selectedType, watched.selectedSacrificeSubtype)}.label`
+  );
+
   const onSubmit = async (values) => {
-    const result = await apiService.createDonation(values);
-    setReceipt({
-      ...result,
-      typeLabel: t(`donationPage.types.${selectedType}.label`),
-      frequencyLabel: t(`donationPage.frequencies.${selectedFrequency}`),
-      currencySymbol: activeCurrencyMeta.symbol,
-      currencyCode: activeCurrencyMeta.code,
-      paymentLabel: t(`donationPage.payments.${selectedPayment}`),
-    });
+    try {
+      const result = await apiService.createDonation(values, CHECKOUT_ORIGINS.DONATION_PAGE);
+
+      if (result.checkoutUrl) {
+        window.location.assign(result.checkoutUrl);
+        return;
+      }
+
+      toast.success(t('donationPage.registeredToast', { reference: result.reference }));
+      setReceipt(buildReceipt(toReceiptDetails(result), toDonorSummary(result.payload), t));
+    } catch (error) {
+      toast.error(error.message || t('donationPage.submitError'));
+    }
   };
 
   const handleNewDonation = () => {
     setReceipt(null);
-    reset({ ...DEFAULT_VALUES, donationType: defaultDonationType });
+    reset(buildDefaultValues(defaultDonationType));
   };
 
   return {
+    ...watched,
     receipt,
+    chargeQuote,
+    isQuoteLoading,
+    isVerifyingCheckout,
     register,
     setValue,
     errors,
     isSubmitting,
-    selectedType,
-    selectedFrequency,
-    selectedCurrencyCode,
-    selectedAmount,
-    selectedPayment,
-    wantsTaxReceipt,
-    isAnonymous,
-    activeCurrencyMeta,
-    activePresets,
+    activeTypeLabel,
     handleCurrencyChange,
     submitHandler: handleSubmit(onSubmit),
     handleNewDonation,

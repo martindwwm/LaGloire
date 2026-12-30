@@ -233,6 +233,12 @@
   color: var(--text-secondary);
 }
 
+.conversionNotice {
+  font-size: 0.76rem;
+  color: #fde047;
+  margin-top: 2px;
+}
+
 .summaryAmount {
   font-size: 1.4rem;
   font-weight: 800;

@@ -1,9 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { DONATION_PAYMENT_METHODS } from '../../utils/constants';
-import { cx } from '../../utils/cx';
+import { PaymentMethodSelector } from './components/PaymentMethodSelector';
 import { DonationAmountSelector } from './DonationAmountSelector';
 import { DonationTypeSelector } from './DonationTypeSelector';
-import styles from './DonationLeftColumn.module.css';
 import pageStyles from './DonationPage.module.css';
 
 export function DonationLeftColumn({
@@ -11,6 +8,7 @@ export function DonationLeftColumn({
   setValue,
   errors,
   selectedType,
+  selectedSacrificeSubtype,
   selectedFrequency,
   selectedCurrencyCode,
   selectedAmount,
@@ -19,14 +17,13 @@ export function DonationLeftColumn({
   activePresets,
   onCurrencyChange,
 }) {
-  const { t } = useTranslation();
-
   return (
     <div className={pageStyles.columnLeft}>
       <DonationTypeSelector
         register={register}
         setValue={setValue}
         selectedType={selectedType}
+        selectedSacrificeSubtype={selectedSacrificeSubtype}
       />
 
       <DonationAmountSelector
@@ -41,33 +38,11 @@ export function DonationLeftColumn({
         onCurrencyChange={onCurrencyChange}
       />
 
-      <div className={styles.sectionBlock}>
-        <span className={styles.sectionLabel}>
-          {t('donationPage.step3Title')}
-        </span>
-        <input type="hidden" {...register('paymentMethod')} />
-        <div className={styles.paymentRow} role="radiogroup">
-          {DONATION_PAYMENT_METHODS.map((method) => (
-            <button
-              key={method.value}
-              type="button"
-              role="radio"
-              aria-checked={selectedPayment === method.value}
-              className={cx(
-                styles.paymentBtn,
-                selectedPayment === method.value && styles.paymentBtnActive
-              )}
-              onClick={() =>
-                setValue('paymentMethod', method.value, {
-                  shouldValidate: true,
-                })
-              }
-            >
-              {t(`donationPage.payments.${method.value}`)}
-            </button>
-          ))}
-        </div>
-      </div>
+      <PaymentMethodSelector
+        register={register}
+        setValue={setValue}
+        selectedPayment={selectedPayment}
+      />
     </div>
   );
 }

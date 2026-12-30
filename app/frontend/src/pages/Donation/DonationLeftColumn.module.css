@@ -103,6 +103,58 @@
   font-weight: 700;
 }
 
+.subtypeBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.subtypeLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.subtypeGrid {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.subtypeBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.subtypeBtn:hover {
+  border-color: rgba(251, 191, 36, 0.6);
+  color: var(--text-primary);
+}
+
+.subtypeBtnActive {
+  border-color: var(--gold-primary);
+  background-color: rgba(234, 179, 8, 0.16);
+  color: #fef08a;
+  font-weight: 700;
+}
+
 .descriptionCallout {
   padding: 10px 14px;
   border-radius: var(--radius-md);
@@ -223,7 +275,7 @@
 
 .paymentRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 

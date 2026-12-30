@@ -1,14 +1,19 @@
-import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { DONATION_TYPE_OPTIONS } from '../../utils/constants';
-import { cx } from '../../utils/cx';
-import { SPRING_SNAPPY } from '../../utils/motion';
+import { DONATION_TYPES } from '../../utils/constants';
+import { DonationTypePills } from './components/DonationTypePills';
+import { SacrificeSubtypePicker } from './components/SacrificeSubtypePicker';
+import { getTypeKeyPrefix } from './donationHelpers';
 import styles from './DonationLeftColumn.module.css';
 
-export function DonationTypeSelector({ register, setValue, selectedType }) {
+export function DonationTypeSelector({
+  register,
+  setValue,
+  selectedType,
+  selectedSacrificeSubtype,
+}) {
   const { t } = useTranslation();
-  const typeLabel = t(`donationPage.types.${selectedType}.label`);
-  const typeDesc = t(`donationPage.types.${selectedType}.description`);
+  const isSacrifice = selectedType === DONATION_TYPES.SACRIFICE;
+  const keyPrefix = getTypeKeyPrefix(selectedType, selectedSacrificeSubtype);
 
   return (
     <div className={styles.sectionBlock}>
@@ -16,41 +21,19 @@ export function DonationTypeSelector({ register, setValue, selectedType }) {
         {t('donationPage.step1Title')}
       </span>
       <input type="hidden" {...register('donationType')} />
-      <div className={styles.typePills} role="radiogroup">
-        {DONATION_TYPE_OPTIONS.map((option) => {
-          const isSelected = selectedType === option.value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              className={cx(
-                styles.typePill,
-                isSelected && styles.typePillActive
-              )}
-              onClick={() =>
-                setValue('donationType', option.value, {
-                  shouldValidate: true,
-                })
-              }
-            >
-              {isSelected && (
-                <motion.span
-                  layoutId="active-donation-type-pill"
-                  className={styles.activeTypeBg}
-                  transition={SPRING_SNAPPY}
-                />
-              )}
-              <span className={styles.typeTitle}>
-                {t(`donationPage.types.${option.value}.label`)}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <input type="hidden" {...register('sacrificeSubtype')} />
+      <DonationTypePills selectedType={selectedType} setValue={setValue} />
+
+      {isSacrifice && (
+        <SacrificeSubtypePicker
+          selectedSacrificeSubtype={selectedSacrificeSubtype}
+          setValue={setValue}
+        />
+      )}
+
       <div className={styles.descriptionCallout}>
-        <strong>{typeLabel}</strong> — {typeDesc}
+        <strong>{t(`${keyPrefix}.label`)}</strong> —{' '}
+        {t(`${keyPrefix}.description`)}
       </div>
     </div>
   );
