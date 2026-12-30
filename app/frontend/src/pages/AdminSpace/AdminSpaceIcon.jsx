@@ -1,0 +1,58 @@
+import {
+  ArrowUpRight,
+  Bell,
+  BookOpen,
+  CalendarClock,
+  CheckCheck,
+  CheckCircle2,
+  Download,
+  Edit3,
+  HeartHandshake,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  Menu,
+  MessageSquareHeart,
+  MoreVertical,
+  Printer,
+  RefreshCw,
+  Reply,
+  Search,
+  ShieldCheck,
+  Trash2,
+  UserCog,
+  Users,
+  X,
+} from 'lucide-react';
+
+const ICONS = {
+  overview: LayoutDashboard,
+  members: Users,
+  donations: HeartHandshake,
+  messages: MessageSquareHeart,
+  events: CalendarClock,
+  newsletter: Mail,
+  admin: ShieldCheck,
+  verified: CheckCircle2,
+  search: Search,
+  refresh: RefreshCw,
+  print: Printer,
+  trash: Trash2,
+  arrowRight: ArrowUpRight,
+  logout: LogOut,
+  download: Download,
+  reply: Reply,
+  edit: Edit3,
+  book: BookOpen,
+  more: MoreVertical,
+  account: UserCog,
+  bell: Bell,
+  checkAll: CheckCheck,
+  menu: Menu,
+  close: X,
+};
+
+export function AdminSpaceIcon({ name, size = 18, className = '' }) {
+  const Icon = ICONS[name] || ShieldCheck;
+  return <Icon size={size} strokeWidth={2} className={className} aria-hidden="true" />;
+}
