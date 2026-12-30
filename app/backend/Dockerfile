@@ -32,7 +32,8 @@ RUN composer install --no-dev --no-scripts --prefer-dist --no-interaction
 
 # Code source
 COPY . .
-RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
+RUN test -f .env || touch .env \
+    && composer dump-autoload --no-dev --optimize --classmap-authoritative \
     && test -f vendor/autoload_runtime.php \
     && mkdir -p var/cache var/log \
     && chown -R www-data:www-data var
