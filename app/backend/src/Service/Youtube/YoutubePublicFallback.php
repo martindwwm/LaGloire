@@ -4,7 +4,7 @@ namespace App\Service\Youtube;
 
 class YoutubePublicFallback
 {
-    private const CHANNEL_URL = 'http://www.youtube.com/@lagloirealgtv';
+    private const CHANNEL_URL = 'https://www.youtube.com/@lagloirealgtv';
 
     public function __construct(
         private readonly YoutubeHttpClient $httpClient,
@@ -38,7 +38,7 @@ class YoutubePublicFallback
                 'title' => null,
                 'url' => $videoId
                     ? sprintf('https://www.youtube.com/watch?v=%s', $videoId)
-                    : self::CHANNEL_URL,
+                    : $livePageUrl,
                 'channelUrl' => self::CHANNEL_URL,
                 'source' => 'public_page',
             ];
@@ -48,7 +48,7 @@ class YoutubePublicFallback
             'isLive' => false,
             'videoId' => null,
             'title' => null,
-            'url' => self::CHANNEL_URL,
+            'url' => self::CHANNEL_URL . '/streams',
             'channelUrl' => self::CHANNEL_URL,
             'source' => 'public_page',
         ];
