@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /espace-membre
+Disallow: /reinitialiser-mot-de-passe
+Disallow: /api/
+
+Sitemap: /sitemap.xml

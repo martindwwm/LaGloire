@@ -12,6 +12,7 @@ export function Layout({
   onNavigateHome,
   onOpenMembership,
   onOpenDonation,
+  onOpenMemberSpace,
 }) {
   const { t } = useTranslation();
   const { activeSection, scrollProgress, isScrolled } = useScrollSpy();
@@ -36,6 +37,7 @@ export function Layout({
 
       <Navbar
         onOpenMembership={onOpenMembership}
+        onOpenMemberSpace={onOpenMemberSpace}
         activeSection={currentPage === 'home' ? activeSection : ''}
         isScrolled={isScrolled}
         onNavigate={handleNavigateSection}

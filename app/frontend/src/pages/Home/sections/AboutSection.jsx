@@ -1,21 +1,21 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import {
-  Reveal,
-  SectionHeader,
-  StaggerGroup,
-  StaggerItem,
-} from '../../../components/common';
+import { Reveal, SectionHeader } from '../../../components/common';
 import { SECTION_IDS } from '../../../config/site';
-import { MEMBERSHIP_TIERS } from '../../../utils/constants';
-import { SPRING_SOFT } from '../../../utils/motion';
-import { trackPointer } from '../../../utils/pointer';
+import { scrollToElement } from '../../../utils/smoothScroll';
 import sharedStyles from '../HomePage.module.css';
+import { AboutValuesGrid } from './AboutValuesGrid';
 import styles from './AboutSection.module.css';
 
-export function AboutSection({ onOpenMembership }) {
+export function AboutSection() {
   const { t } = useTranslation();
   const values = t('about.values', { returnObjects: true });
+
+  const handleScrollToMembership = (event) => {
+    event.preventDefault();
+    const target = document.getElementById(SECTION_IDS.membership);
+    if (target) scrollToElement(target);
+  };
 
   return (
     <section id={SECTION_IDS.about} className={sharedStyles.section}>
@@ -34,35 +34,19 @@ export function AboutSection({ onOpenMembership }) {
             </p>
             <p className={styles.aboutParagraph}>{t('about.paragraph')}</p>
             <div>
-              <motion.button
-                type="button"
+              <motion.a
+                href={`#${SECTION_IDS.membership}`}
                 className={sharedStyles.btnBookTable}
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => onOpenMembership(MEMBERSHIP_TIERS.MEMBER)}
+                onClick={handleScrollToMembership}
               >
                 {t('about.cta')}
-              </motion.button>
+              </motion.a>
             </div>
           </Reveal>
 
-          <StaggerGroup stagger={0.14} className={styles.aboutCards}>
-            {values.map((val) => (
-              <StaggerItem
-                key={val.tag}
-                variant="right"
-                as="article"
-                className={styles.valueCard}
-                whileHover={{ x: 6 }}
-                transition={SPRING_SOFT}
-                onPointerMove={trackPointer}
-              >
-                <span className={styles.valueIndex}>{val.tag}</span>
-                <h3 className={styles.valueTitle}>{val.title}</h3>
-                <p className={styles.valueDesc}>{val.description}</p>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <AboutValuesGrid values={values} />
         </div>
       </div>
     </section>

@@ -1,0 +1,365 @@
+.section {
+  position: relative;
+  min-height: 620px;
+  padding: var(--section-space) 32px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.innerContainer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Arrière-plan immersif mettant clairement en valeur les deux livres à droite */
+.bgLayer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bgImage {
+  width: min(48vw, 680px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  filter: saturate(1.08) contrast(1.04);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.78) 18%,
+    rgba(0, 0, 0, 1) 34%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.78) 18%,
+    rgba(0, 0, 0, 1) 34%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+.bgOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--bg-main) 0%,
+      rgba(7, 14, 36, 0.96) 48%,
+      rgba(7, 14, 36, 0.35) 65%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg-main) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--bg-main) 100%
+    );
+}
+
+.contentWrap {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 32px;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-light);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.titleEm {
+  background: linear-gradient(135deg, #ffffff 20%, #fef08a 60%, #eab308 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accentLine {
+  width: 56px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-gold);
+  box-shadow: 0 0 14px rgba(234, 179, 8, 0.45);
+  margin: 2px 0 4px;
+}
+
+.lead {
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.booksList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.bookItem {
+  padding-left: 18px;
+  border-left: 2px solid var(--gold-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bookTitle {
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.bookDesc {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.releaseNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: #fde047;
+  box-shadow: 0 0 8px #fde047;
+  flex-shrink: 0;
+}
+
+.notifyForm {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.notifyInputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notifyInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: rgba(7, 14, 36, 0.85);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.notifyInput:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+}
+
+.notifyInputError {
+  border-color: #f87171;
+}
+
+.notifySubmitBtn {
+  padding: 11px 18px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--gradient-gold);
+  color: var(--text-inverse);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--transition),
+    filter var(--transition);
+}
+
+.notifySubmitBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.notifySubmitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.notifyCancelBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(13, 25, 56, 0.7);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.notifyCancelBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.notifyError {
+  font-size: 0.78rem;
+  color: #fca5a5;
+}
+
+.notifySuccess {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: #bbf7d0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .section {
+    flex-direction: column;
+    min-height: auto;
+    padding: 60px 20px;
+    gap: 32px;
+  }
+
+  .innerContainer {
+    max-width: 100%;
+  }
+
+  .bgLayer {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .bgImage {
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .bgOverlay {
+    display: none;
+  }
+
+  .contentWrap {
+    max-width: 100%;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 48px 16px;
+  }
+
+  .bgLayer {
+    height: 260px;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+  }
+
+  .actionRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .actionRow a,
+  .actionRow button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .notifyInputRow {
+    flex-wrap: wrap;
+  }
+
+  .notifyInput {
+    flex: 1 1 100%;
+  }
+
+  .notifySubmitBtn {
+    flex: 1;
+  }
+
+  .notifyCancelBtn {
+    width: 40px;
+  }
+}

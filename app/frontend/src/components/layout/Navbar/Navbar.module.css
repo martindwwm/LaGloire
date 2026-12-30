@@ -1,8 +1,9 @@
 .navbar {
   width: 100%;
+  max-width: 100%;
   background-color: transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 10px 32px;
+  padding: 12px 32px;
   position: sticky;
   top: 0;
   z-index: var(--z-navbar);
@@ -14,33 +15,44 @@
 }
 
 .navbarScrolled {
-  background-color: rgba(4, 8, 22, 0.84);
-  backdrop-filter: blur(16px);
-  border-bottom-color: rgba(251, 191, 36, 0.2);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+  background-color: rgba(13, 25, 56, 0.92);
+  background-image: radial-gradient(
+    ellipse at 50% -20%,
+    rgba(37, 99, 235, 0.26) 0%,
+    rgba(13, 25, 56, 0.94) 75%
+  );
+  backdrop-filter: blur(18px);
+  border-bottom-color: rgba(251, 191, 36, 0.22);
+  box-shadow: 0 10px 34px rgba(4, 8, 22, 0.45);
 }
 
 .inner {
   max-width: 1240px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  position: relative;
 }
 
 /* Marque gauche */
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-decoration: none;
   cursor: pointer;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .brandLogoImg {
-  width: 66px;
-  height: 66px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
   filter: drop-shadow(0 3px 14px rgba(234, 179, 8, 0.45));
   transition:
@@ -57,6 +69,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
+  min-width: 0;
 }
 
 .brandName {
@@ -72,7 +85,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #fbbf24;
-  margin-left: 14px;
+  margin-left: 10px;
   margin-top: 1px;
   display: inline-flex;
   align-items: center;
@@ -88,21 +101,22 @@
   opacity: 0.85;
 }
 
-/* Navigation centrale */
+/* Navigation principale Desktop */
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 .navLink {
   position: relative;
   padding: 6px 0;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition: color var(--transition);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .navLink:hover {
@@ -124,13 +138,16 @@
   box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
 }
 
+/* Actions à droite */
 .actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
-/* Badge de statut YouTube Live (En direct / Hors ligne) */
+/* Badge YouTube Live */
 .liveBadge {
   display: inline-flex;
   align-items: center;
@@ -234,14 +251,14 @@
   z-index: 1;
 }
 
-/* Bouton pilule blanc style "Book table" */
+/* Bouton CTA Desktop */
 .ctaButton {
   background-color: #ffffff;
   color: #040816;
   border: none;
-  padding: 10px 24px;
+  padding: 9px 20px;
   border-radius: var(--radius-full);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -256,50 +273,277 @@
   box-shadow: 0 6px 22px rgba(234, 179, 8, 0.45);
 }
 
+/* Bouton hamburger mobile */
 .mobileToggle {
   display: none;
-  background: none;
-  border: none;
-  font-size: 1.4rem;
+  background: rgba(13, 25, 56, 0.72);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
   color: #ffffff;
   cursor: pointer;
-  padding: 6px;
+  padding: 7px;
+  line-height: 1;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-@media (max-width: 900px) {
+.mobileToggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+/* Fond flouté pour le menu déroulant mobile */
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  background-color: rgba(4, 8, 22, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: calc(var(--z-navbar) - 1);
+  animation: fadeInBackdrop 200ms ease;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tiroir mobile */
+.mobileDrawer {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 16px;
+  right: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  background: rgba(13, 25, 56, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 20px;
+  padding: 18px 16px;
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.8),
+    0 0 24px rgba(234, 179, 8, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: var(--z-navbar);
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.mobileDrawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.mobileNavLink:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.mobileNavLinkActive {
+  background-color: rgba(251, 191, 36, 0.12);
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.mobileActiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+}
+
+.mobileDrawerFooter {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobileCtaButton {
+  width: 100%;
+  background: linear-gradient(135deg, #ffffff 0%, #fef08a 60%, #fbbf24 100%);
+  color: #070e24;
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.mobileCtaButton:active {
+  transform: scale(0.98);
+}
+
+/* Breakpoint 1180px : Basculement sur le menu mobile élégant */
+@media (max-width: 1180px) {
+  .navbar {
+    padding: 10px 24px;
+  }
+
   .navLinks {
     display: none;
   }
 
-  .navLinks.mobileOpen {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 20px;
-    right: 20px;
-    background-color: rgba(13, 25, 56, 0.96);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--border-default);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: var(--shadow-card);
-    gap: 16px;
-  }
-
   .mobileToggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
-@media (max-width: 600px) {
+/* Breakpoint 768px : Tablettes étroites et grands téléphones en paysage */
+@media (max-width: 768px) {
   .navbar,
   .navbarScrolled {
-    padding-inline: 20px;
+    padding: 10px 18px;
+  }
+
+  .inner {
+    gap: 12px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .ctaButton {
+    display: none;
+  }
+}
+
+/* Breakpoint 640px : Écrans téléphones */
+@media (max-width: 640px) {
+  .navbar,
+  .navbarScrolled {
+    padding: 8px 14px;
+  }
+
+  .inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    flex-shrink: 1;
   }
 
   .brandLogoImg {
-    width: 52px;
-    height: 52px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .brandName {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brandSub {
+    display: none;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .liveLabel {
+    display: none;
+  }
+
+  .liveBadge {
+    padding: 6px 8px;
+    gap: 0;
+  }
+
+  .langSwitch {
+    padding: 2px;
+  }
+
+  .langBtn {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .mobileToggle {
+    padding: 6px;
+  }
+}
+
+/* Breakpoint 480px : Smartphones compacts */
+@media (max-width: 480px) {
+  .mobileDrawer {
+    left: 10px;
+    right: 10px;
+    padding: 16px 12px;
+  }
+}
+
+/* Breakpoint 380px : Très petits smartphones (320px–380px) */
+@media (max-width: 380px) {
+  .navbar,
+  .navbarScrolled {
+    padding: 8px 10px;
+  }
+
+  .inner {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brandLogoImg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brandName {
+    font-size: 0.96rem;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .liveBadge {
+    padding: 5px 7px;
+  }
+
+  .langBtn {
+    padding: 3px 6px;
+    font-size: 0.66rem;
+  }
+
+  .mobileToggle {
+    padding: 5px;
   }
 }

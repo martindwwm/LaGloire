@@ -42,8 +42,8 @@ export function ObjectivesSection() {
               </div>
               <p className={styles.missionDesc}>{pillar.description}</p>
               <ul className={styles.missionList}>
-                {pillar.items.map((item) => (
-                  <li key={item}>
+                {pillar.items.map((item, index) => (
+                  <li key={index}>
                     <span className={styles.bullet} aria-hidden="true" />
                     <span>{item}</span>
                   </li>

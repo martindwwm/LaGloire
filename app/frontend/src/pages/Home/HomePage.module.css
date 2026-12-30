@@ -72,6 +72,10 @@
 }
 
 @media (max-width: 600px) {
+  .section {
+    padding: clamp(56px, 9vw, 80px) 16px;
+  }
+
   .btnOrderNow,
   .btnBookTable {
     width: 100%;

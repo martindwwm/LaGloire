@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx } from '../../../utils/cx';
 import { SPRING_SNAPPY } from '../../../utils/motion';
@@ -11,6 +12,7 @@ const LANGUAGES = [
 
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
+  const switcherId = useId();
   const currentLang = i18n.resolvedLanguage === 'en' ? 'en' : 'fr';
 
   return (
@@ -31,7 +33,7 @@ export function LanguageSwitcher() {
           >
             {isActive && (
               <motion.span
-                layoutId="navbar-lang-pill"
+                layoutId={`navbar-lang-pill-${switcherId}`}
                 className={styles.langActivePill}
                 transition={SPRING_SNAPPY}
               />

@@ -4,6 +4,7 @@ import { FaqSection } from './sections/FaqSection';
 import { HeroSection } from './sections/HeroSection';
 import { MembershipSection } from './sections/MembershipSection';
 import { ObjectivesSection } from './sections/ObjectivesSection';
+import { UpcomingBookSection } from './sections/UpcomingBookSection';
 import { YoutubeSection } from './sections/YoutubeSection';
 
 export function HomePage({ onOpenMembership, onOpenDonation }) {
@@ -13,9 +14,10 @@ export function HomePage({ onOpenMembership, onOpenDonation }) {
         onOpenMembership={onOpenMembership}
         onOpenDonation={onOpenDonation}
       />
-      <AboutSection onOpenMembership={onOpenMembership} />
+      <AboutSection />
       <ObjectivesSection />
       <YoutubeSection />
+      <UpcomingBookSection />
       <MembershipSection
         onOpenMembership={onOpenMembership}
         onOpenDonation={onOpenDonation}

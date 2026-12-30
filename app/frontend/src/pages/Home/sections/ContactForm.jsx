@@ -1,104 +1,51 @@
-import { motion } from 'framer-motion';
-import { useForm } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
-import { FormField } from '../../../components/common';
-import { cx } from '../../../utils/cx';
-import { EASE_OUT_EXPO } from '../../../utils/motion';
-import sharedStyles from '../HomePage.module.css';
-import styles from './ContactSection.module.css';
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { FormField } from "../../../components/common";
+import { cx } from "../../../utils/cx";
+import { EASE_OUT_EXPO } from "../../../utils/motion";
+import { useContactForm } from "./useContactForm";
+import sharedStyles from "../HomePage.module.css";
+import styles from "./ContactSection.module.css";
 
 export function ContactForm({ onSubmitted }) {
   const { t } = useTranslation();
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    mode: 'onTouched',
-    defaultValues: { name: '', email: '', message: '' },
+  const { field, errors, isSubmitting, onSubmit } = useContactForm(onSubmitted);
+
+  const controlProps = (name, base = styles.formInput) => ({
+    id: `contact-${name}`,
+    placeholder: t(`contact.form.${name}Placeholder`),
+    "aria-invalid": Boolean(errors[name]),
+    className: cx(base, errors[name] && styles.formInputError),
+    ...field(name),
   });
 
-  const onSubmit = async (data) => {
-    await new Promise((resolve) => window.setTimeout(resolve, 400));
-    onSubmitted(data);
-  };
+  const fieldProps = (name) => ({
+    id: `contact-${name}`,
+    label: t(`contact.form.${name}Label`),
+    error: errors[name]?.message,
+  });
 
   return (
     <motion.form
       key="contact-form"
       className={styles.contactForm}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={onSubmit}
       noValidate
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
     >
-      <FormField
-        id="contact-name"
-        label={t('contact.form.nameLabel')}
-        error={errors.name?.message}
-      >
-        <input
-          id="contact-name"
-          type="text"
-          autoComplete="name"
-          placeholder={t('contact.form.namePlaceholder')}
-          aria-invalid={Boolean(errors.name)}
-          className={cx(styles.formInput, errors.name && styles.formInputError)}
-          {...register('name', {
-            required: t('contact.form.nameRequired'),
-            minLength: { value: 2, message: t('contact.form.nameMin') },
-          })}
-        />
+      <FormField {...fieldProps("name")}>
+        <input type="text" autoComplete="name" {...controlProps("name")} />
       </FormField>
 
-      <FormField
-        id="contact-email"
-        label={t('contact.form.emailLabel')}
-        error={errors.email?.message}
-      >
-        <input
-          id="contact-email"
-          type="email"
-          autoComplete="email"
-          placeholder={t('contact.form.emailPlaceholder')}
-          aria-invalid={Boolean(errors.email)}
-          className={cx(
-            styles.formInput,
-            errors.email && styles.formInputError
-          )}
-          {...register('email', {
-            required: t('contact.form.emailRequired'),
-            pattern: {
-              value: EMAIL_PATTERN,
-              message: t('contact.form.emailInvalid'),
-            },
-          })}
-        />
+      <FormField {...fieldProps("email")}>
+        <input type="email" autoComplete="email" {...controlProps("email")} />
       </FormField>
 
-      <FormField
-        id="contact-message"
-        label={t('contact.form.messageLabel')}
-        error={errors.message?.message}
-      >
-        <textarea
-          id="contact-message"
-          rows={4}
-          placeholder={t('contact.form.messagePlaceholder')}
-          aria-invalid={Boolean(errors.message)}
-          className={cx(
-            styles.formTextarea,
-            errors.message && styles.formInputError
-          )}
-          {...register('message', {
-            required: t('contact.form.messageRequired'),
-            minLength: { value: 10, message: t('contact.form.messageMin') },
-          })}
-        />
+      <FormField {...fieldProps("message")}>
+        <textarea rows={4} {...controlProps("message", styles.formTextarea)} />
       </FormField>
 
       <motion.button
@@ -108,7 +55,7 @@ export function ContactForm({ onSubmitted }) {
         whileHover={{ y: -2, scale: 1.01 }}
         whileTap={{ scale: 0.98 }}
       >
-        {isSubmitting ? t('contact.form.submitting') : t('contact.form.submit')}
+        {isSubmitting ? t("contact.form.submitting") : t("contact.form.submit")}
       </motion.button>
     </motion.form>
   );
