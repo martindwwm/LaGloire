@@ -45,11 +45,18 @@ services:
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-http://localhost/api/auth/google/callback}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       JWT_SECRET: ${JWT_SECRET:-change-me}
-      MAIL_FROM: ${MAIL_FROM:-noreply@lagloire.fr}
+      MAIL_FROM: ${MAIL_FROM:-seraessobenie@gmail.com}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       STRIPE_PUBLIC_KEY: ${STRIPE_PUBLIC_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
       STRIPE_PREMIUM_PRICE_ID: ${STRIPE_PREMIUM_PRICE_ID:-}
+      STRIPE_SETTLEMENT_CURRENCY: ${STRIPE_SETTLEMENT_CURRENCY:-EUR}
+      STRIPE_PRESENTMENT_CURRENCIES: ${STRIPE_PRESENTMENT_CURRENCIES:-EUR}
+      EXCHANGE_RATES_API_URL: ${EXCHANGE_RATES_API_URL:-https://api.frankfurter.dev/v1/latest}
+      BANK_ACCOUNT_HOLDER: ${BANK_ACCOUNT_HOLDER:-}
+      BANK_IBAN: ${BANK_IBAN:-}
+      BANK_BIC: ${BANK_BIC:-}
+      BANK_NAME: ${BANK_NAME:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o}
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
@@ -104,7 +111,7 @@ services:
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - lagloire_mysql_data:/var/lib/mysql
       - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     networks:
       - laglre_net
@@ -164,7 +171,7 @@ services:
       - laglre_net
 
 volumes:
-  mysql_data:
+  lagloire_mysql_data:
   redis_data:
   php_vendor:
   node_modules:
