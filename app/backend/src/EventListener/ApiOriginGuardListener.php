@@ -23,6 +23,8 @@ final class ApiOriginGuardListener
     public function __construct(
         #[Autowire(env: 'FRONTEND_URL')]
         private readonly string $frontendUrl = 'http://localhost',
+        #[Autowire(env: 'default::CORS_ALLOW_ORIGINS')]
+        private readonly ?string $extraOrigins = null,
     ) {
     }
 
@@ -54,14 +56,24 @@ final class ApiOriginGuardListener
             return;
         }
 
-        $allowed = array_filter([
+        $host = strtolower($request->getHttpHost());
+        $allowed = [
             self::extractOrigin($request->getSchemeAndHttpHost()),
+            $host !== '' ? 'https://' . $host : null,
             self::extractOrigin($this->frontendUrl),
             'http://localhost',
             'http://localhost:5173',
             'http://127.0.0.1',
             'http://127.0.0.1:5173',
-        ]);
+        ];
+
+        if ($this->extraOrigins !== null && trim($this->extraOrigins) !== '') {
+            foreach (explode(',', $this->extraOrigins) as $item) {
+                $allowed[] = self::extractOrigin($item);
+            }
+        }
+
+        $allowed = array_filter($allowed);
 
         if (!in_array($sourceOrigin, $allowed, true)) {
             $event->setResponse(
