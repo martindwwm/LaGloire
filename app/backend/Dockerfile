@@ -24,14 +24,16 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     && printf '<Directory /var/www/html/public>\n    AllowOverride All\n    Require all granted\n    FallbackResource /index.php\n</Directory>\n' > /etc/apache2/conf-available/symfony.conf \
     && a2enconf symfony
 
-# Dépendances Composer (cache Docker optimisé)
-COPY composer.json composer.lock symfony.lock ./
+# Dépendances Composer (COMPOSER_ALLOW_SUPERUSER=1 indispensable pour que le plugin symfony/runtime génère vendor/autoload_runtime.php)
+ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV APP_ENV=prod
+COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --prefer-dist --no-interaction
 
 # Code source
 COPY . .
-RUN composer dump-autoload --optimize --classmap-authoritative \
+RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
+    && test -f vendor/autoload_runtime.php \
     && mkdir -p var/cache var/log \
     && chown -R www-data:www-data var
 
